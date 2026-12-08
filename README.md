@@ -9,3 +9,4 @@
 - Connected service cards with a booking action for ordering services.
 ## Run Locally
 Open `index.html` in a browser or run a local server in VS Code (for example, Live Server).
+Author: Lira Chotonova — Lab 13 submission.
