@@ -18,7 +18,7 @@
         <nav class="nav" aria-label="Основная навигация">
             <a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a>
         </nav>
-        <!-- Задание 02, 05: кнопка переключения темы с aria-атрибутами -->
+        <!-- Задание 03: кнопка переключения темы с aria-атрибутами -->
         <button class="theme-toggle" type="button" id="theme-toggle"
                 aria-label="Переключить на тёмную тему" aria-pressed="false">☾</button>
         <a class="header-cta" href="#contact">Обсудить проект <span>↗️</span></a>
@@ -101,12 +101,12 @@
         </div>
     </section>
 
-    <!-- Лабораторная №12–13: динамическое портфолио и поиск -->
+    <!-- Лабораторная №12–14: динамическое портфолио, поиск с Debounce и избранное -->
     <section class="section container" id="projects">
         <div class="section-heading">
             <div><p class="section-label">03 / Портфолио</p>
                 <h2>Мои <em>проекты.</em></h2></div>
-            <p class="section-intro">Поиск, фильтрация по категории и технологии, сортировка и подгрузка карточек через JavaScript.</p>
+            <p class="section-intro">Поиск, фильтрация по категории и технологии, избранное, сортировка и подгрузка карточек через JavaScript.</p>
         </div>
 
         <div class="portfolio-search">
@@ -121,6 +121,10 @@
                 <button type="button" class="filter-button category" data-category="landing">Лендинги</button>
                 <button type="button" class="filter-button category" data-category="shop">Магазины</button>
                 <button type="button" class="filter-button category" data-category="app">Приложения</button>
+                <!-- Задание 08: кнопка фильтрации избранных проектов и счётчик -->
+                <button type="button" class="filter-button" id="favorites-toggle" aria-pressed="false">
+                    Избранное (<span id="favorites-count">0</span>)
+                </button>
             </div>
 
             <label class="search-field" for="tech">
@@ -165,7 +169,7 @@
             <div class="section-heading">
                 <div><p class="section-label">04 / Статистика</p>
                     <h2>Мой путь <em>в цифрах.</em></h2></div>
-                <p class="section-intro">На лекции №7 добавим сюда значения через JavaScript.</p></div>
+                <p class="section-intro">Значения подставляются динамически через JavaScript.</p></div>
             <div class="stats-grid">
                 <div class="stat-card"><strong id="stat-projects">—</strong><span>Проектов</span></div>
                 <div class="stat-card"><strong id="stat-experience">—</strong><span>Месяцев обучения</span></div>
@@ -174,7 +178,7 @@
         </div>
     </section>
 
-    <!-- Задание 06–10: FAQ-аккордеон с aria-controls, aria-expanded и уникальными id -->
+    <!-- FAQ-аккордеон с aria-controls, aria-expanded и уникальными id -->
     <section class="section container" id="faq">
         <div class="section-heading">
             <div><p class="section-label">05 / Вопросы</p>
@@ -217,31 +221,33 @@
         </div>
     </section>
 
-    <!-- Задание 11–15: Слайдер отзывов -->
+    <!-- Задания 09–10: Автоматический слайдер отзывов с паузой при наведении -->
     <section class="section section-soft" id="reviews">
         <div class="container">
             <div class="section-heading">
                 <div><p class="section-label">06 / Отзывы</p>
                     <h2>Что говорят <em>обо мне.</em></h2></div>
-                <p class="section-intro">Интерактивный слайдер отзывов с циклическим переключением.</p></div>
-            <div class="review-card" id="review-card">
-                <div class="review-stars" id="review-stars" aria-label="Рейтинг">★★★★★</div>
-                <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
-                    работа!»
-                </blockquote>
-                <div class="review-person">
-                    <span class="review-avatar" id="review-avatar" aria-hidden="true">АМ</span>
-                    <div>
-                        <strong id="review-author">Алина М.</strong>
-                        <span id="review-role">Учебный отзыв (вымышленный)</span>
+                <p class="section-intro">Интерактивный авто-слайдер отзывов с паузой при наведении.</p></div>
+            <div class="reviews-slider" id="reviews-slider">
+                <div class="review-card" id="review-card">
+                    <div class="review-stars" id="review-stars" aria-label="Рейтинг">★★★★★</div>
+                    <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
+                        работа!»
+                    </blockquote>
+                    <div class="review-person">
+                        <span class="review-avatar" id="review-avatar" aria-hidden="true">АМ</span>
+                        <div>
+                            <strong id="review-author">Алина М.</strong>
+                            <span id="review-role">Учебный отзыв (вымышленный)</span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="review-controls">
-                <span id="review-counter">01 / 03</span>
-                <div>
-                    <button type="button" id="prev-review" class="slider-prev" aria-label="Предыдущий отзыв">←</button>
-                    <button type="button" id="next-review" class="slider-next" aria-label="Следующий отзыв">→</button>
+                <div class="review-controls">
+                    <span id="review-counter">01 / 03</span>
+                    <div>
+                        <button type="button" id="prev-review" class="slider-prev" aria-label="Предыдущий отзыв">←</button>
+                        <button type="button" id="next-review" class="slider-next" aria-label="Следующий отзыв">→</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -265,7 +271,7 @@
         <div class="container contact-grid">
             <div><p class="section-label">08 / Контакты</p>
                 <h2>Есть идея?<br><em>Давайте обсудим.</em></h2>
-                <p>Заполните форму обратной связи — проверка выполняется на стороне клиента без отправки на сервер.</p><a href="mailto:hello@example.com" class="contact-email">hello@example.com
+                <p>Заполните форму обратной связи — проверка и асинхронная имитация отправки выполняются на стороне клиента без реального сервера.</p><a href="mailto:hello@example.com" class="contact-email">hello@example.com
                     ↗️</a></div>
             <form class="contact-form" id="contact-form" novalidate>
                 <label for="contact-name">Ваше имя</label>
@@ -301,15 +307,23 @@
                 </label>
                 <small class="field-error" id="agreement-error" aria-live="polite"></small>
 
-                <button class="button button-primary" type="submit">Отправить сообщение ↗️</button>
+                <!-- Задание 14: блок состояний формы (loading, success, error) -->
+                <div id="form-status" class="status" role="status" aria-live="polite" hidden>
+                    <span class="spinner" hidden></span>
+                    <span id="status-text"></span>
+                </div>
+
+                <button class="button button-primary" id="send-btn" type="submit">Отправить сообщение ↗️</button>
                 <p id="form-feedback" aria-live="polite"></p>
             </form>
         </div>
     </section>
 </main>
 <footer class="footer">
-    <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">G</span> grow<span
-            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="#top">Наверх ↑</a>
+    <div class="container footer-inner">
+        <a class="brand" href="#top"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a>
+        <span>Учебный проект · Growing Landing · <span id="session-visits">Загрузок во вкладке: 1</span></span>
+        <a href="#top">Наверх ↑</a>
     </div>
 </footer>
 </body>

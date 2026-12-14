@@ -619,6 +619,13 @@ button {
     flex: 1;
 }
 
+.project-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
 .project-category {
     align-self: flex-start;
     background: var(--lavender);
@@ -627,6 +634,26 @@ button {
     border-radius: 2rem;
     font-size: .74rem;
     font-weight: 800;
+}
+
+.favorite-btn {
+    border: 1px solid var(--border);
+    background: var(--soft);
+    color: var(--accent);
+    border-radius: 50%;
+    width: 2.2rem;
+    height: 2.2rem;
+    display: grid;
+    place-items: center;
+    font-size: 1.05rem;
+    line-height: 1;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.favorite-btn[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
 }
 
 .project-card__title {
@@ -803,6 +830,53 @@ button {
     color: #b9b7ce;
     font-size: .8rem;
     text-align: right;
+}
+
+/* Задание 14: состояния статуса формы и спиннер */
+[hidden] {
+    display: none !important;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    padding: .85rem 1rem;
+    border-radius: .75rem;
+    font-size: .9rem;
+    font-weight: 700;
+    margin-top: .4rem;
+}
+
+.status.loading {
+    background: rgba(109, 40, 217, 0.2);
+    color: #c4b5fd;
+}
+
+.status.success {
+    background: rgba(21, 128, 61, 0.22);
+    color: #86efac;
+}
+
+.status.error {
+    background: rgba(185, 28, 28, 0.22);
+    color: #fca5a5;
+}
+
+.spinner {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    margin-right: .55rem;
+    border: 3px solid rgba(199, 210, 254, 0.35);
+    border-top-color: #7c3aed;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 #form-feedback {
@@ -989,6 +1063,10 @@ button {
 
 .faq-item.active .faq-answer {
     display: block;
+}
+
+.reviews-slider {
+    max-width: 48rem;
 }
 
 .review-card {
@@ -1224,6 +1302,18 @@ body.dark .filter-button {
 
 body.dark .filter-button.is-selected,
 body.dark .filter-button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+body.dark .favorite-btn {
+    background: #282640;
+    border-color: #3c3861;
+    color: #d6cbff;
+}
+
+body.dark .favorite-btn[aria-pressed="true"] {
     background: var(--accent);
     border-color: var(--accent);
     color: #fff;

@@ -1,12 +1,16 @@
 # Growing Landing
 
-Учебный лендинг-портфолио на HTML, CSS и Vanilla JavaScript с динамическим поиском, фильтрацией, сортировкой и формой обратной связи с валидацией и маской телефона.
+Учебный лендинг-портфолио на HTML, CSS и Vanilla JavaScript с сохранением состояния в Web Storage, таймерами, Debounce и асинхронной имитацией отправки формы (Лабораторная работа №14).
+
+## Реализованный функционал (ЛР №14)
+- **JSON и Web Storage:** преобразование данных проектов и фильтров через `JSON.stringify()` и `JSON.parse()`.
+- **Сохранение темы и настроек:** выбранная тема (`theme`), фильтры и сортировка (`filters`), список избранных проектов (`favorites`) и черновик сообщения (`draft`) сохраняются в `localStorage` и восстанавливаются после перезагрузки страницы.
+- **SessionStorage:** реализован счётчик загрузок страницы в рамках текущей вкладки (`visits`).
+- **Избранные проекты:** добавление и удаление проектов по ID, отображение общего счётчика и фильтрация списка с поддержкой Empty State.
+- **Автослайдер и Debounce:** автоматическое переключение отзывов каждые 5 секунд с паузой при наведении курсора и оптимизация поиска с задержкой 300 мс.
+- **Асинхронная форма:** имитация отправки через `Promise`, `async/await` и `try / catch / finally` с визуальными состояниями `Loading`, `Success` и `Error`.
 
 ## Запуск
-Откройте `index.html` в браузере или запустите проект через локальный сервер.
-## Contact Form and Services
-- Added contact form validation and phone number formatting.
-- Connected service cards with a booking action for ordering services.
-## Run Locally
-Open `index.html` in a browser or run a local server in VS Code (for example, Live Server).
-Author: Lira Chotonova — Lab 13 submission.
+Откройте `index.html` в браузере или запустите проект через локальный сервер в VS Code (Live Server).
+
+Author: Lira Chotonova — Lab 14 submission.
