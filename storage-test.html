@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест LocalStorage — Задание 02</title>
+</head>
+<body>
+    <h1>Проверка методов LocalStorage (откройте DevTools → Console)</h1>
+    <script>
+        // 1. Запись и чтение значения
+        localStorage.setItem("demo", "42");
+        console.log("getItem('demo'):", localStorage.getItem("demo")); // "42"
+
+        // 2. Ключ по индексу и количество элементов
+        console.log("key(0):", localStorage.key(0));
+        console.log("length:", localStorage.length);
+
+        // 3. Проверка отсутствующего ключа (возвращает null)
+        console.log("missing key:", localStorage.getItem("missing_key"));
+
+        // 4. Удаление одного ключа
+        localStorage.removeItem("demo");
+        console.log("после removeItem('demo'):", localStorage.getItem("demo")); // null
+
+        // 5. Проверка clear()
+        localStorage.setItem("temp1", "A");
+        localStorage.setItem("temp2", "B");
+        console.log("length до clear():", localStorage.length);
+
+        localStorage.clear();
+        console.log("length после clear():", localStorage.length); // 0
+    </script>
+</body>
+</html>
