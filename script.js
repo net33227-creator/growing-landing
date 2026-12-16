@@ -974,13 +974,25 @@ function updateProjects() {
     updateEmptyState(result);
 }
 
-// ЗАДАНИЕ 11: Универсальный Debounce (задержка 300 мс) с использованием Rest/Spread
+// ЗАДАНИЕ 11: Универсальный Debounce (задержка 300 мс)
 function debounce(fn, delay = 300) {
     let timerId;
-    return (...args) => {
+
+    const debounced = (...args) => {
         clearTimeout(timerId);
-        timerId = setTimeout(() => fn(...args), delay);
+
+        timerId = setTimeout(() => {
+            fn(...args);
+        }, delay);
     };
+
+    // Отмена ожидающего выполнения
+    debounced.cancel = () => {
+        clearTimeout(timerId);
+        timerId = null;
+    };
+
+    return debounced;
 }
 
 const delayedUpdate = debounce(updateProjects, 300);
@@ -989,7 +1001,9 @@ if (searchInput) {
     searchInput.addEventListener("input", () => {
         query = searchInput.value;
         limit = 4;
+
         if (query.trim() === "") {
+            delayedUpdate.cancel();
             updateProjects();
         } else {
             delayedUpdate();
@@ -999,9 +1013,12 @@ if (searchInput) {
 
 if (clearSearchBtn && searchInput) {
     clearSearchBtn.addEventListener("click", () => {
+        delayedUpdate.cancel();
+
         searchInput.value = "";
         query = "";
         limit = 4;
+
         updateProjects();
     });
 }
